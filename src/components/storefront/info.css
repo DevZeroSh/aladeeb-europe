@@ -1,0 +1,181 @@
+.info-wrap {
+  padding-bottom: clamp(3.5rem, 8vw, 8rem);
+  overflow-wrap: anywhere;
+}
+.info-wrap:has(+ .block-finder) {
+  padding-bottom: 0;
+}
+.info-wrap > .display {
+  margin: clamp(1rem, 3vw, 3rem) 0 clamp(1.75rem, 4vw, 4rem);
+  font-size: clamp(2.45rem, 5.3vw, 5rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.info-split,
+.info-guide {
+  display: grid;
+  gap: clamp(2rem, 7vw, 8rem);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: start;
+  max-width: 1200px;
+}
+.info-split h2 {
+  font-family: "Cormorant Garamond Variable", Georgia, serif;
+  font-size: clamp(2rem, 3vw, 3rem);
+  line-height: 1.15;
+  font-weight: 600;
+}
+[dir="rtl"] .info-split h2 {
+  font-family: inherit;
+  line-height: 1.45;
+}
+.info-split p,
+.info-guide p {
+  color: #594c42;
+  font-size: clamp(1rem, 1.18vw, 1.14rem);
+  line-height: 1.85;
+}
+.info-story {
+  align-items: center;
+}
+.info-story > img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+}
+.info-story section {
+  margin-block-end: 2rem;
+}
+.info-story section p {
+  margin-top: 0.7rem;
+}
+.info-roast {
+  width: 100%;
+  aspect-ratio: 5/3;
+  height: auto;
+  object-fit: cover;
+}
+.info-split address {
+  margin: 1.75rem 0;
+  font-style: normal;
+  display: grid;
+  gap: 1rem;
+}
+.info-split address :is(a, p) {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: inherit;
+}
+.info-split address svg {
+  flex: none;
+  color: #906931;
+  width: 20px;
+}
+.info-split address a:hover {
+  text-decoration: underline;
+}
+.info-split form,
+.info-receipt {
+  display: grid;
+  gap: 1.25rem;
+}
+.info-split form label {
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.94rem;
+  font-weight: 500;
+}
+.info-split form .input {
+  width: 100%;
+  min-width: 0;
+  font-weight: 400;
+  font-size: 1rem;
+}
+.info-split form textarea.input {
+  min-height: 8rem;
+  resize: vertical;
+  padding-block: 0.85rem;
+}
+.info-split form button,
+.info-receipt .more {
+  justify-self: start;
+}
+.info-split form [role="alert"] {
+  color: #922e20;
+}
+.info-receipt {
+  padding: 2rem;
+  background: #f0e8dc;
+}
+.info-guide {
+  grid-template-columns: minmax(0, 3fr) minmax(190px, 1fr);
+}
+.info-guide p {
+  margin-block-end: 1.6rem;
+  max-width: 66ch;
+}
+.info-guide .info-warning {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #73532e;
+  border-inline-start: 2px solid #b9975b;
+  padding-inline-start: 1rem;
+}
+.info-guide nav {
+  display: grid;
+  align-content: start;
+}
+.info-guide nav .more {
+  display: flex;
+  justify-content: space-between;
+  padding-block: 1rem;
+  border-bottom: 1px solid #decfb9;
+}
+.info-guide details {
+  border-bottom: 1px solid #decfb9;
+  padding-block: 1.4rem;
+}
+.info-guide summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-weight: 600;
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  cursor: pointer;
+  list-style: none;
+}
+.info-guide summary::-webkit-details-marker {
+  display: none;
+}
+.info-guide summary svg {
+  flex: none;
+}
+.info-guide details[open] summary svg {
+  transform: rotate(45deg);
+}
+.info-guide details p {
+  margin-block: 1rem;
+}
+.info-all {
+  margin-top: 2.25rem;
+}
+@media (max-width: 760px) {
+  .info-split,
+  .info-guide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .info-story > img {
+    aspect-ratio: 6/5;
+  }
+  .info-split:not(.info-story) > div:first-child {
+    order: 2;
+  }
+  .info-split form button {
+    justify-self: stretch;
+  }
+}

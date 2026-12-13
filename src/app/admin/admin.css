@@ -1,0 +1,531 @@
+.ops {
+  --ink: #192d29;
+  --accent: #175f50;
+  --tint: #e5f1ed;
+  --muted: #5c6d69;
+  --border: #dbe3df;
+  --bg: #f4f6f5;
+  --error: #a22d26;
+  min-height: 100dvh;
+  color: var(--ink);
+  background: var(--bg);
+  font-size: 14px;
+  line-height: 1.55;
+  text-align: start;
+  &,
+  & * {
+    box-sizing: border-box;
+  }
+  & * {
+    letter-spacing: normal;
+  }
+  & :is(h1, h2, h3, h4, p, figure, ul) {
+    margin: 0;
+    font-family: inherit;
+    color: inherit;
+  }
+  & h1 {
+    font-size: clamp(23px, 2.4vw, 31px);
+    font-weight: 650;
+    line-height: 1.24;
+  }
+  & h2 {
+    font-size: 18px;
+    font-weight: 650;
+  }
+  & h3 {
+    font-size: 15px;
+    font-weight: 600;
+  }
+  & small,
+  & .subtle {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  & strong {
+    font-weight: 650;
+  }
+  & a {
+    text-decoration: none;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  & a:hover {
+    text-decoration: underline;
+  }
+  & :is(button, input, textarea, select) {
+    font: inherit;
+    color: inherit;
+  }
+  & button,
+  & .action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    min-height: 37px;
+    padding: 7px 13px;
+    cursor: pointer;
+    background: white;
+    font-weight: 550;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--ink);
+    transition:
+      background 150ms,
+      color 150ms;
+    &:hover {
+      background: var(--bg);
+      text-decoration: none;
+    }
+    &:disabled {
+      cursor: default;
+      opacity: 0.5;
+    }
+    &.primary {
+      color: white;
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    &.primary:hover {
+      background: #10483d;
+    }
+    &.danger {
+      color: var(--error);
+    }
+    &.icon {
+      padding: 6px;
+      min-width: 36px;
+    }
+    &.flat {
+      background: transparent;
+      border-color: transparent;
+      color: inherit;
+      padding-inline: 6px;
+    }
+  }
+  & :focus-visible {
+    outline: 3px solid #529589;
+    outline-offset: 2px;
+  }
+  & input:not([type="checkbox"], [type="radio"]),
+  & select,
+  & textarea {
+    min-height: 38px;
+    width: 100%;
+    padding: 7px 10px;
+    border: 1px solid #c9d5d0;
+    border-radius: 6px;
+    background: #fff;
+    font-size: 14px;
+    min-width: 0;
+    line-height: 1.45;
+  }
+  & input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--accent);
+    flex-shrink: 0;
+  }
+  & textarea {
+    min-height: 100px;
+    resize: vertical;
+  }
+  & label {
+    display: grid;
+    gap: 5px;
+    font-size: 13px;
+    font-weight: 500;
+    min-width: 0;
+  }
+  & label.check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    min-height: 36px;
+  }
+  & svg {
+    flex-shrink: 0;
+  }
+  & img {
+    max-width: 100%;
+    height: auto;
+  }
+  & .cols,
+  & .stack,
+  & .metrics,
+  & .gallery {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+  }
+  & .cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  & .cols.three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  & .metrics {
+    grid-template-columns: repeat(auto-fit, minmax(min(205px, 100%), 1fr));
+    gap: 12px;
+  }
+  & .metric {
+    display: grid;
+    gap: 8px;
+    padding: 17px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  & .metric strong {
+    font-size: 23px;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  & .gallery {
+    grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr));
+  }
+  & .row,
+  & .spread,
+  & .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  & .spread {
+    justify-content: space-between;
+  }
+  & .toolbar {
+    align-items: end;
+  }
+  & .toolbar > label {
+    flex: 1 1 140px;
+  }
+  & .toolbar > label.wide {
+    flex: 2 1 240px;
+  }
+  & .panel {
+    display: grid;
+    align-content: start;
+    background: white;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    padding: clamp(14px, 2vw, 23px);
+    min-width: 0;
+    gap: 16px;
+    overflow-wrap: anywhere;
+  }
+  & .panel .panel {
+    padding: 14px;
+  }
+  & .data {
+    overflow: auto;
+    max-height: 69vh;
+    width: 100%;
+  }
+  & table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: start;
+    font-size: 13px;
+  }
+  & :is(th, td) {
+    text-align: start;
+    padding: 12px 10px;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--border);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  & td.wrap {
+    white-space: normal;
+    min-width: 150px;
+    max-width: 330px;
+  }
+  & th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--bg);
+    color: var(--muted);
+    font-weight: 550;
+  }
+  & td .row {
+    flex-wrap: nowrap;
+  }
+  & td img {
+    object-fit: contain;
+    background: #f8f8f7;
+    border-radius: 5px;
+  }
+  & tbody tr:hover {
+    background: #fafbfa;
+  }
+  & .pill {
+    color: var(--accent);
+    background: var(--tint);
+    border-radius: 5px;
+    font-size: 12px;
+    padding: 4px 8px;
+    display: inline-block;
+  }
+  & .pill.warn {
+    color: #805518;
+    background: #fff3d8;
+  }
+  & .note {
+    padding: 12px;
+    border-radius: 7px;
+    font-size: 13px;
+    background: var(--tint);
+    color: var(--accent);
+  }
+  & .note.bad,
+  & .bad {
+    color: var(--error);
+    background: #fdf0ed;
+  }
+  & .empty {
+    padding-block: 24px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  & .sidebar {
+    position: fixed;
+    z-index: 10;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: 245px;
+    background: #143830;
+    color: #eaf3f0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 22px 14px;
+    overflow-y: auto;
+    & .identity {
+      padding: 4px 11px 22px;
+      border-bottom: 1px solid #316055;
+    }
+    & .identity b {
+      font-size: 21px;
+      line-height: 1;
+      font-weight: 650;
+    }
+    & .identity small {
+      color: #b0cfc5;
+      font-size: 12px;
+    }
+    & nav {
+      display: grid;
+      gap: 3px;
+    }
+    & a,
+    & button {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 12px;
+      font-weight: 500;
+      color: #d1e3dd;
+      background: transparent;
+      border: 0;
+      padding: 10px 13px;
+      border-radius: 7px;
+      font-size: 14px;
+      &:hover,
+      &[aria-current] {
+        color: white;
+        background: #26584c;
+        text-decoration: none;
+      }
+      &[aria-current] {
+        box-shadow: inset 0 -2px 0 #73aa96;
+      }
+    }
+    & .tail {
+      margin-top: auto;
+      border-top: 1px solid #316055;
+      padding-top: 12px;
+    }
+  }
+  & .workspace {
+    margin-inline-start: 245px;
+    min-height: 100dvh;
+  }
+  & .mobile {
+    display: none;
+  }
+  & .top {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    padding: 15px clamp(15px, 3vw, 42px);
+    background: white;
+    border-bottom: 1px solid var(--border);
+  }
+  & .top .operator {
+    max-width: 32vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  & .content {
+    max-width: 1550px;
+    margin: 0 auto;
+    padding: clamp(15px, 3vw, 42px);
+    display: grid;
+    gap: 22px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  & dialog {
+    width: min(850px, 94vw);
+    max-height: 90dvh;
+    margin: auto;
+    border: none;
+    padding: 0;
+    border-radius: 12px;
+    color: inherit;
+    background: white;
+    overflow: auto;
+    overscroll-behavior: contain;
+    &::backdrop {
+      background: rgb(5 24 18 / 48%);
+    }
+  }
+  & .dialog-head,
+  & .dialog-body {
+    padding: 20px clamp(16px, 3vw, 28px);
+  }
+  & .dialog-head {
+    position: sticky;
+    top: 0;
+    background: white;
+    z-index: 3;
+    border-bottom: 1px solid var(--border);
+  }
+  & .dialog-body {
+    overflow-wrap: anywhere;
+  }
+  & .toast {
+    position: fixed;
+    z-index: 20;
+    bottom: 20px;
+    inset-inline-end: 20px;
+    max-width: min(450px, 90vw);
+    box-shadow: 0 6px 30px #152d261f;
+    background: var(--ink);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 9px;
+    overflow-wrap: anywhere;
+  }
+  & .toast.bad {
+    background: var(--error);
+  }
+  & .auth {
+    display: grid;
+    min-height: 100dvh;
+    padding: 20px;
+    place-items: center;
+  }
+  & .auth .panel {
+    width: min(440px, 100%);
+    padding: clamp(18px, 4vw, 34px);
+  }
+  & .bar {
+    height: 9px;
+    border-radius: 4px;
+    background: var(--bg);
+    overflow: hidden;
+  }
+  & .bar span {
+    height: 100%;
+    background: #327d69;
+    display: block;
+    border-radius: inherit;
+  }
+  & pre {
+    white-space: pre-wrap;
+    font-size: 12px;
+    max-height: 280px;
+    overflow: auto;
+    padding: 15px;
+    background: var(--bg);
+  }
+  & details {
+    border-bottom: 1px solid var(--border);
+    padding-block: 10px;
+  }
+  & summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+  & details[open] > summary {
+    margin-bottom: 14px;
+  }
+  @media (max-width: 970px) {
+    & .workspace {
+      margin: 0;
+    }
+    & .sidebar:not(.open) {
+      display: none;
+    }
+    & .mobile {
+      display: inline-flex;
+    }
+    & .shade {
+      position: fixed;
+      z-index: 9;
+      inset: 0;
+      background: #112a2380;
+      width: 100%;
+      border-radius: 0;
+      border: none;
+    }
+    & .shade:hover {
+      background: #112a2380;
+    }
+  }
+  @media (max-width: 670px) {
+    & .cols,
+    & .cols.three {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    & .metrics {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    & .metric {
+      padding: 11px;
+      gap: 4px;
+    }
+    & .metric strong {
+      font-size: 20px;
+    }
+    & .top .operator {
+      display: none;
+    }
+    & .top {
+      gap: 5px;
+    }
+    & .content {
+      gap: 15px;
+    }
+    & .panel {
+      gap: 12px;
+    }
+    & .toolbar > label {
+      flex-basis: 118px;
+    }
+    & input:not([type="checkbox"], [type="radio"]),
+    & select,
+    & textarea {
+      font-size: 16px;
+    }
+  }
+}
